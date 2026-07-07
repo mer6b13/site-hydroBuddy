@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#00B4D8">
+    <title>HydroBuddy - Seu Amigo da Hidratação! 💧</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container" id="app-container">
+        <!-- ===== TELA DE BOAS-VINDAS ===== -->
+        <div id="welcome-screen" class="screen active">
+            <div class="welcome-bg">
+                <div class="bubble bubble-1"></div>
+                <div class="bubble bubble-2"></div>
+                <div class="bubble bubble-3"></div>
+                <div class="bubble bubble-4"></div>
+                <div class="bubble bubble-5"></div>
+                <div class="bubble bubble-6"></div>
+                <div class="bubble bubble-7"></div>
+            </div>
+            <div class="welcome-content">
+                <div class="mascot-container">
+                    <div class="mascot">
+                        <div class="mascot-body" id="welcome-mascot">
+                            <span class="mascot-eyes">👀</span>
+                            <span class="mascot-mouth">😊</span>
+                            <div class="mascot-droplets">
+                                <span class="drop drop-1">💧</span>
+                                <span class="drop drop-2">💧</span>
+                                <span class="drop drop-3">💧</span>
+                                <span class="drop drop-4">💧</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <h1 class="app-title">HydroBuddy</h1>
+                <p class="app-subtitle">Seu amigo mais divertido para beber água! 🌊</p>
+                <button id="start-btn" class="btn btn-primary btn-bounce">
+                    <span>🚀</span> Começar Aventura!
+                </button>
+                <p class="welcome-version">v2.0 ✨</p>
+            </div>
+        </div>
+
+        <!-- ===== TELA DE CONFIGURAÇÃO ===== -->
+        <div id="setup-screen" class="screen">
+            <div class="setup-header">
+                <div class="mascot-small">🐳</div>
+                <h2>Configuração Rápida!</h2>
+            </div>
+            <div class="setup-content">
+                <div class="input-group">
+                    <label>Qual seu nome? 🎭</label>
+                    <input type="text" id="user-name" placeholder="Ex: Joãozinho" maxlength="20">
+                </div>
+                <div class="input-group">
+                    <label>Quanto você pesa? ⚖️</label>
+                    <div class="weight-input">
+                        <input type="number" id="user-weight" placeholder="70" min="20" max="200">
+                        <span class="unit">kg</span>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Escolha seu mascote! 🎨</label>
+                    <div class="mascot-selector" id="setup-mascot-selector">
+                        <div class="mascot-option active" data-mascot="blob">
+                            <span class="mascot-preview">🐳</span>
+                            <span>Blob</span>
+                        </div>
+                        <div class="mascot-option" data-mascot="drop">
+                            <span class="mascot-preview">💧</span>
+                            <span>Drop</span>
+                        </div>
+                        <div class="mascot-option" data-mascot="duck">
+                            <span class="mascot-preview">🐥</span>
+                            <span>Patinho</span>
+                        </div>
+                        <div class="mascot-option" data-mascot="frog">
+                            <span class="mascot-preview">🐸</span>
+                            <span>Sapo</span>
+                        </div>
+                        <div class="mascot-option" data-mascot="fish">
+                            <span class="mascot-preview">🐠</span>
+                            <span>Peixe</span>
+                        </div>
+                        <div class="mascot-option" data-mascot="octopus">
+                            <span class="mascot-preview">🐙</span>
+                            <span>Polvo</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="goal-preview">
+                    <div class="goal-card">
+                        <span class="goal-icon">🎯</span>
+                        <div class="goal-text">
+                            <p>Sua meta diária será:</p>
+                            <h3 id="goal-display">2.5 L</h3>
+                        </div>
+                    </div>
+                </div>
+                <button id="save-setup-btn" class="btn btn-primary btn-bounce">
+                    <span>✨</span> Vamos lá!
+                </button>
+            </div>
+        </div>
+
+        <!-- ===== TELA PRINCIPAL ===== -->
+        <div id="main-screen" class="screen">
+            <!-- Header -->
+            <header class="app-header">
+                <div class="header-info">
+                    <span id="greeting">Oi! 👋</span>
+                    <div class="streak-display">
+                        <span class="streak-fire">🔥</span>
+                        <span id="streak-count">0</span> dias
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button id="sound-toggle-btn" class="icon-btn">🔊</button>
+                    <button id="settings-btn" class="icon-btn">⚙️</button>
+                </div>
+            </header>
+
+            <!-- Player Stats Bar -->
+            <div class="player-stats-bar">
+                <div class="stat-item">
+                    <span class="stat-icon">⭐</span>
+                    <div class="stat-info">
+                        <span class="stat-label">Nível</span>
+                        <span class="stat-value" id="player-level">1</span>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-icon">💎</span>
+                    <div class="stat-info">
+                        <span class="stat-label">Moedas</span>
+                        <span class="stat-value" id="player-coins">0</span>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-icon">📈</span>
+                    <div class="stat-info">
+                        <span class="stat-label">XP</span>
+                        <span class="stat-value" id="player-xp">0/100</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- XP Bar -->
+            <div class="xp-bar-container">
+                <div class="xp-bar" id="xp-bar">
+                    <div class="xp-fill" id="xp-fill"></div>
+                </div>
+            </div>
+
+            <!-- Mascote Principal -->
+            <div class="main-mascot-area">
+                <div class="mascot-character" id="main-mascot">
+                    <div class="mascot-face" id="mascot-face">
+                        <div class="eyes">
+                            <div class="eye left"><div class="pupil"></div></div>
+                            <div class="eye right"><div class="pupil"></div></div>
+                        </div>
+                        <div class="mouth" id="mascot-mouth"></div>
+                        <div class="cheeks">
+                            <div class="cheek left"></div>
+                            <div class="cheek right"></div>
+                        </div>
+                    </div>
+                    <div class="mascot-body-blob" id="mascot-body-blob">
+                        <div class="water-level" id="water-level"></div>
+                        <div class="bubbles-container">
+                            <div class="inner-bubble b1"></div>
+                            <div class="inner-bubble b2"></div>
+                            <div class="inner-bubble b3"></div>
+                            <div class="inner-bubble b4"></div>
+                            <div class="inner-bubble b5"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mascot-speech" id="mascot-speech">
+                    <p>Estou com sede! Me dê água! 🥺</p>
+                </div>
+            </div>
+
+            <!-- Progresso -->
+            <div class="progress-section">
+                <div class="progress-header">
+                    <span id="current-amount">0 ml</span>
+                    <span id="goal-amount">/ 2500 ml</span>
+                </div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" id="progress-bar">
+                        <div class="progress-fill" id="progress-fill"></div>
+                        <div class="progress-wave" id="progress-wave"></div>
+                    </div>
+                    <div class="progress-markers">
+                        <span class="marker">0%</span>
+                        <span class="marker">50%</span>
+                        <span class="marker">100%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Botões de Beber -->
+            <div class="drink-buttons">
+                <button class="drink-btn" data-amount="150" data-emoji="🍶">
+                    <span class="btn-emoji">🍶</span>
+                    <span class="btn-label">Xícara</span>
+                    <span class="btn-amount">150ml</span>
+                </button>
+                <button class="drink-btn" data-amount="200" data-emoji="🥤">
+                    <span class="btn-emoji">🥤</span>
+                    <span class="btn-label">Copo</span>
+                    <span class="btn-amount">200ml</span>
+                </button>
+                <button class="drink-btn drink-btn-main" data-amount="250" data-emoji="🥛">
+                    <span class="btn-emoji">🥛</span>
+                    <span class="btn-label">Copo</span>
+                    <span class="btn-amount">250ml</span>
+                </button>
+                <button class="drink-btn" data-amount="500" data-emoji="🍼">
+                    <span class="btn-emoji">🍼</span>
+                    <span class="btn-label">Garrafa</span>
+                    <span class="btn-amount">500ml</span>
+                </button>
+            </div>
+
+            <!-- Botão de Beber Custom -->
+            <button id="custom-amount-btn" class="btn btn-secondary">
+                <span>✏️</span> Outro valor
+            </button>
+
+            <!-- Último Registro -->
+            <div class="last-drink" id="last-drink-section">
+                <p>Último gole: <span id="last-drink-time">--</span> 🕐</p>
+            </div>
+
+            <!-- Desafios Diários -->
+            <div class="challenges-section">
+                <h3>🎯 Desafios de Hoje</h3>
+                <div class="challenges-list" id="challenges-list">
+                    <!-- Populado via JS -->
+                </div>
+            </div>
+
+            <!-- Conquistas -->
+            <div class="achievements-section">
+                <h3>🏆 Conquistas</h3>
+                <div class="achievements-grid" id="achievements-grid">
+                    <!-- Populado via JS -->
+                </div>
+            </div>
+
+            <!-- Loja de Recompensas -->
+            <div class="rewards-section">
+                <h3>🎁 Loja de Recompensas</h3>
+                <div class="rewards-grid" id="rewards-grid">
+                    <!-- Populado via JS -->
+                </div>
+            </div>
+
+            <!-- Estatísticas -->
+            <div class="stats-section">
+                <h3>📊 Estatísticas</h3>
+                <div class="stats-tabs">
+                    <button class="stats-tab active" data-tab="week">Semana</button>
+                    <button class="stats-tab" data-tab="month">Mês</button>
+                </div>
+                <div class="stats-chart" id="stats-chart">
+                    <div class="chart-bars" id="chart-bars"></div>
+                    <div class="chart-labels" id="chart-labels"></div>
+                </div>
+                <div class="stats-summary" id="stats-summary">
+                    <!-- Populado via JS -->
+                </div>
+            </div>
+
+            <!-- Histórico do Dia -->
+            <div class="history-section">
+                <h3>📋 Hoje</h3>
+                <div class="history-timeline" id="history-timeline">
+                    <p class="empty-history">Ainda não bebeu nada hoje! 😴</p>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="app-footer">
+                <p>HydroBuddy v2.0 💧 Feito com amor</p>
+            </div>
+        </div>
+
+        <!-- ===== MODAL CUSTOM AMOUNT ===== -->
+        <div id="custom-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>💧 Quanto você bebeu?</h3>
+                    <button class="close-modal">✖️</button>
+                </div>
+                <div class="modal-body">
+                    <div class="custom-input">
+                        <input type="number" id="custom-amount-input" placeholder="300" min="50" max="2000">
+                        <span class="unit">ml</span>
+                    </div>
+                    <div class="quick-amounts">
+                        <button class="quick-btn" data-val="100">100ml</button>
+                        <button class="quick-btn" data-val="150">150ml</button>
+                        <button class="quick-btn" data-val="300">300ml</button>
+                        <button class="quick-btn" data-val="350">350ml</button>
+                        <button class="quick-btn" data-val="600">600ml</button>
+                        <button class="quick-btn" data-val="750">750ml</button>
+                    </div>
+                </div>
+                <button id="confirm-custom-btn" class="btn btn-primary">
+                    <span>✅</span> Confirmar
+                </button>
+            </div>
+        </div>
+
+        <!-- ===== MODAL SETTINGS ===== -->
+        <div id="settings-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>⚙️ Configurações</h3>
+                    <button class="close-modal">✖️</button>
+                </div>
+                <div class="modal-body settings-body">
+                    <div class="setting-item">
+                        <label>Seu nome</label>
+                        <input type="text" id="settings-name">
+                    </div>
+                    <div class="setting-item">
+                        <label>Meta diária (ml)</label>
+                        <input type="number" id="settings-goal" min="500" max="5000" step="100">
+                    </div>
+                    <div class="setting-item">
+                        <label>Seu mascote</label>
+                        <div class="mascot-selector" id="settings-mascot-selector">
+                            <!-- Populado via JS -->
+                        </div>
+                    </div>
+                    <div class="setting-item">
+                        <label>Tema</label>
+                        <div class="theme-selector" id="theme-selector">
+                            <div class="theme-option active" data-theme="ocean">
+                                <span class="theme-preview" style="background: linear-gradient(135deg, #00B4D8, #0077B6);"></span>
+                                <span>Oceano</span>
+                            </div>
+                            <div class="theme-option" data-theme="sunset">
+                                <span class="theme-preview" style="background: linear-gradient(135deg, #FF6B6B, #FFE66D);"></span>
+                                <span>Pôr do Sol</span>
+                            </div>
+                            <div class="theme-option" data-theme="forest">
+                                <span class="theme-preview" style="background: linear-gradient(135deg, #06D6A0, #118AB2);"></span>
+                                <span>Floresta</span>
+                            </div>
+                            <div class="theme-option" data-theme="purple">
+                                <span class="theme-preview" style="background: linear-gradient(135deg, #9B5DE5, #F15BB5);"></span>
+                                <span>Roxo</span>
+                            </div>
+                            <div class="theme-option" data-theme="dark">
+                                <span class="theme-preview" style="background: linear-gradient(135deg, #1D3557, #457B9D);"></span>
+                                <span>Noturno</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="setting-item toggle-item">
+                        <label>Lembretes divertidos</label>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="reminders-toggle" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="setting-item toggle-item">
+                        <label>Sons</label>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="sound-toggle" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="setting-item toggle-item">
+                        <label>Vibração</label>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="vibration-toggle" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <button id="reset-day-btn" class="btn btn-danger">
+                        <span>🔄</span> Resetar dia
+                    </button>
+                    <button id="reset-all-btn" class="btn btn-danger btn-outline">
+                        <span>💥</span> Resetar tudo
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== MODAL CONQUISTA DESBLOQUEADA ===== -->
+        <div id="achievement-modal" class="modal modal-center">
+            <div class="modal-content modal-content-center">
+                <div class="achievement-unlock-display">
+                    <div class="unlock-emoji" id="unlock-emoji">🏆</div>
+                    <h2 id="unlock-title">Conquista Desbloqueada!</h2>
+                    <p id="unlock-desc">Você desbloqueou algo incrível!</p>
+                    <div class="unlock-reward">
+                        <span>💎</span> +<span id="unlock-coins">50</span> moedas
+                    </div>
+                    <button id="unlock-ok-btn" class="btn btn-primary">🎉 Que legal!</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== MODAL NÍVEL UP ===== -->
+        <div id="levelup-modal" class="modal modal-center">
+            <div class="modal-content modal-content-center">
+                <div class="levelup-display">
+                    <div class="levelup-stars">⭐⭐⭐</div>
+                    <h2>Nível <span id="levelup-new">2</span>!</h2>
+                    <p id="levelup-desc">Você está ficando cada vez melhor!</p>
+                    <div class="levelup-reward">
+                        <span>💎</span> +<span id="levelup-coins">100</span> moedas
+                    </div>
+                    <button id="levelup-ok-btn" class="btn btn-primary">🚀 Vamos!</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Confetti Container -->
+        <div id="confetti-container"></div>
+
+        <!-- Splash Effect Container -->
+        <div id="splash-container"></div>
+
+        <!-- Toast Notification -->
+        <div id="toast" class="toast">
+            <span id="toast-icon">🎉</span>
+            <span id="toast-message">Mensagem!</span>
+        </div>
+
+        <!-- Audio Context (hidden) -->
+        <div id="audio-enabled" style="display:none;"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
